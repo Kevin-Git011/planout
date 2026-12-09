@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="#0f1215"/>
+  <!-- crystal: one hue (teal), four facet shades -->
+  <polygon points="512,150 300,400 512,460" fill="#5eead4"/>
+  <polygon points="512,150 512,460 724,400" fill="#99f6e4"/>
+  <polygon points="300,400 380,780 512,880 512,460" fill="#14b8a6"/>
+  <polygon points="512,460 512,880 644,780 724,400" fill="#0f766e"/>
+  <!-- glint -->
+  <polygon points="512,150 452,330 512,300" fill="#ffffff" opacity="0.85"/>
+</svg>

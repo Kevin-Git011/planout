@@ -1,0 +1,77 @@
+/* Theme colours. --accent / --accent-text / --accent-soft are set by applyTheme() in settings.ts. */
+:root { --bg: #ffffff; --panel: #f7f7f9; --border: #dddddd; --text: #1e1e1e; --muted: #666666; --hover: rgba(0, 0, 0, 0.06); --scrim: rgba(255, 255, 255, 0.6); --accent: #facc15; --accent-text: #1e1e1e; --accent-soft: #fdf3c4; }
+:root[data-mode="dark"] { --bg: #121212; --panel: #1b1b1f; --border: #333338; --text: #e8e8e8; --muted: #9a9a9a; --hover: rgba(255, 255, 255, 0.08); --scrim: rgba(0, 0, 0, 0.55); color-scheme: dark; }
+
+html, body, #root { margin: 0; height: 100%; font-family: system-ui, sans-serif; font-size: 14px; background: var(--bg); color: var(--text); }
+button { cursor: pointer; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; }
+button:hover { background: var(--hover); }
+input, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.welcome { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.welcome > button:first-of-type { padding: 10px 20px; font-size: 16px; background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+.error { color: #e5484d; }
+.link { border: 0; background: none; color: var(--muted); text-decoration: underline; padding: 2px 4px; }
+
+.app { display: flex; height: 100%; }
+.sidebar { width: 220px; flex-shrink: 0; display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--panel); }
+.project { display: flex; align-items: center; gap: 6px; padding: 10px; border-bottom: 1px solid var(--border); font-weight: 600; }
+.project span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gear { padding: 4px 8px; }
+.boards { list-style: none; margin: 0; padding: 6px 0; flex: 1; overflow-y: auto; }
+.boards li { display: flex; align-items: center; }
+.boards li.active { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
+.boards .name { flex: 1; text-align: left; border: 0; border-radius: 0; background: none; padding: 6px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.boards .del { border: 0; background: none; color: var(--muted); padding: 4px 10px; visibility: hidden; }
+.boards li:hover .del { visibility: visible; }
+.boards .del:hover { color: #e5484d; }
+.boards input { flex: 1; margin: 2px 6px; }
+.new { display: flex; gap: 4px; padding: 8px; border-top: 1px solid var(--border); }
+.new input { flex: 1; min-width: 0; }
+.new button { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.status { padding: 6px 10px 10px; color: var(--muted); font-size: 12px; min-height: 16px; word-break: break-word; }
+
+.canvas { flex: 1; position: relative; }
+/* Excalidraw redefines its purple on .excalidraw; take ours from :root instead (set by applyTheme). */
+:root .excalidraw, :root .excalidraw.theme--dark {
+  --color-primary: inherit; --color-primary-darker: inherit; --color-primary-darkest: inherit; --color-primary-hover: inherit;
+  --color-brand-hover: inherit; --color-brand-active: inherit; --color-primary-light: inherit; --color-primary-light-darker: inherit;
+  --color-surface-primary-container: inherit; --color-on-primary-container: inherit;
+}
+/* The Shapes menu replaces the diamond tool (Rhombus lives in the menu). */
+.excalidraw label:has([data-testid="toolbar-diamond"]) { display: none; }
+.top-right { display: flex; gap: 8px; align-items: flex-start; }
+.shapes { position: relative; }
+.shapes-btn { padding: 6px 12px; border-radius: 8px; font-weight: 600; }
+.shapes-menu { position: absolute; right: 0; top: 38px; z-index: 20; display: grid; grid-template-columns: repeat(5, 40px); gap: 4px; padding: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); }
+.shapes-menu button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; }
+.shapes-menu button:hover, .shapes-menu button:focus-visible { background: var(--accent-soft); }
+.shapes-menu polygon { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.prompt-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.prompt-btn:hover { background: var(--color-primary-darker); }
+.overlay { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: var(--scrim); font-size: 16px; }
+.prompt-box, .settings { background: var(--panel); color: var(--text); padding: 16px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); width: 420px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.prompt-box textarea { resize: vertical; }
+.prompt-box .row { display: flex; justify-content: flex-end; gap: 8px; }
+.prompt-box button[type="submit"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+.prompt-box button[type="submit"]:disabled { opacity: 0.5; cursor: default; }
+
+/* Settings panel */
+.settings { gap: 6px; }
+.settings-head { display: flex; align-items: center; justify-content: space-between; }
+.settings-head button { border: 0; background: none; font-size: 20px; padding: 0 6px; }
+.settings h2 { margin: 0; font-size: 18px; }
+.settings h3 { margin: 10px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.settings .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.theme { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border-radius: 8px; }
+.theme.on, .chip.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.preview { width: 100%; height: 44px; border-radius: 6px; border: 1px solid var(--border); display: grid; place-items: center; }
+.preview span { width: 40%; height: 14px; border-radius: 4px; }
+.chip { border-radius: 999px; padding: 4px 12px; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; padding: 0; border: 2px solid transparent; }
+.swatch.on { border-color: var(--text); }
+.swatch.picker { position: relative; overflow: hidden; display: inline-block; background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); cursor: pointer; }
+.swatch.picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.shortcut span { flex: 1; }
+.hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); }

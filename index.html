@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlanOut: plan it on a board, hand it to AI</title>
+<meta name="description" content="PlanOut is a free desktop whiteboard for planning games, apps, school projects and videos. Select anything, press Prompt, and Claude gets exactly what it needs to edit your board.">
+<meta property="og:title" content="PlanOut: plan it on a board, hand it to AI">
+<meta property="og:description" content="A free desktop whiteboard with templates, charts, version history and a Prompt button for Claude. Windows, Mac and Linux.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/excalifont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="30" height="30">PlanOut</a>
+  <nav aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#ai">How the AI part works</a>
+    <a href="#download" class="nav-cta">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow scribble">a whiteboard that talks to AI</p>
+      <h1>Plan it on a board.<br><span class="mark">Hand it to AI.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 70 4, 150 4, 297 9"/></svg></span></h1>
+      <p class="lede">PlanOut is a free desktop whiteboard for planning games, apps, school projects and videos. Select anything, press <b>Prompt</b>, and Claude gets exactly what it needs to change your board.</p>
+      <div class="cta">
+        <a class="btn primary" id="main-dl" href="#download">Download PlanOut</a>
+        <a class="btn ghost" href="#download">All platforms</a>
+      </div>
+      <p class="cta-meta" id="main-meta">Free · Windows, Mac and Linux</p>
+      <ul class="ticks">
+        <li>No account</li><li>No subscription</li><li>Boards stay on your PC</li>
+      </ul>
+    </div>
+
+    <div class="demo-wrap">
+      <p class="hint scribble" aria-hidden="true">drag them, click to select,<br>then hit Prompt
+        <svg viewBox="0 0 80 60"><path d="M6 6 C 30 10, 50 22, 66 48"/><path d="M54 44 L 67 50 L 68 36"/></svg>
+      </p>
+      <div class="board" id="board" aria-label="Interactive demo of a PlanOut board">
+        <div class="board-bar">
+          <span class="file"><i></i>roadmap.board</span>
+          <button class="prompt-btn" id="prompt-btn" type="button">Prompt</button>
+        </div>
+        <div class="canvas" id="canvas">
+          <div class="stage" id="stage">
+            <svg class="edges" id="edges" viewBox="0 0 600 340" aria-hidden="true">
+              <defs><marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            </svg>
+          </div>
+          <div class="prompt-box" id="prompt-box" hidden></div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <h2>Everything a plan needs, <span class="scribble accent">nothing it doesn't</span></h2>
+    <div class="bento">
+      <article class="tile t-templates">
+        <div class="viz fan" aria-hidden="true">
+          <div class="mini c1"><b>Sprint board</b><i></i><i></i><i></i></div>
+          <div class="mini c2"><b>Roadmap</b><i></i><i></i></div>
+          <div class="mini c3"><b>Game design doc</b><i></i><i></i><i></i></div>
+        </div>
+        <h3>Start from a template</h3>
+        <p>Project plan, sprint board, roadmap, system architecture, brainstorm, game design doc and data report. Real, editable boards, not pictures.</p>
+      </article>
+
+      <article class="tile t-chart">
+        <div class="viz" aria-hidden="true">
+          <svg viewBox="0 0 220 110" class="chart">
+            <g class="grid"><path d="M20 20H210M20 50H210M20 80H210"/></g>
+            <g class="bars"><rect x="30" y="58" width="18" height="42"/><rect x="62" y="40" width="18" height="60"/><rect x="94" y="66" width="18" height="34"/><rect x="126" y="28" width="18" height="72"/><rect x="158" y="46" width="18" height="54"/></g>
+            <path class="line" d="M39 52 L71 34 L103 60 L135 22 L167 40 L200 14"/>
+          </svg>
+        </div>
+        <h3>Charts from a table</h3>
+        <p>Line, bar, pie, scatter and candlesticks. Paste CSV, or ask Claude to fill in the numbers.</p>
+      </article>
+
+      <article class="tile t-object">
+        <div class="viz" aria-hidden="true">
+          <div class="obj"><b>Iron sword</b><span>Output: <em>1 Iron sword</em></span><span>Materials: <em class="swap"><span>3 Iron ingot, 1 Stick</span><span>2 Steel ingot, 1 Stick</span></em></span><span>Station: <em>Anvil</em></span></div>
+        </div>
+        <h3>Cards AI can edit by field</h3>
+        <p>Characters, items, recipes, chapters, ideas and to-dos, with fields Claude changes one value at a time.</p>
+      </article>
+
+      <article class="tile t-history">
+        <div class="viz" aria-hidden="true">
+          <ol class="versions">
+            <li class="named"><b>Before redesign</b><span>kept forever</span></li>
+            <li><b>Autosave</b><span>19:40</span></li>
+            <li><b>Before outside change</b><span>19:31</span></li>
+            <li><b>Opened</b><span>19:02</span></li>
+          </ol>
+        </div>
+        <h3>Nothing gets lost</h3>
+        <p>Automatic versions while you work, named ones when you want. Preview any of them and restore it with one click.</p>
+      </article>
+
+      <article class="tile t-palette">
+        <div class="viz" aria-hidden="true">
+          <div class="pal"><div class="pal-in"><kbd>Ctrl K</kbd><span class="typed">kanb</span></div>
+            <div class="pal-row on"><small>Add</small>Kanban board</div><div class="pal-row"><small>Template</small>Sprint board</div></div>
+        </div>
+        <h3>Every action, two keys away</h3>
+        <p>A command palette for templates, elements, styles, export and AI actions.</p>
+      </article>
+
+      <article class="tile t-more">
+        <h3>And the rest</h3>
+        <ul class="chips">
+          <li>Flowcharts</li><li>Mind maps</li><li>Kanban</li><li>Timelines</li><li>Architecture</li><li>Layers</li><li>Minimap</li><li>Style presets</li><li>PDF, PNG, SVG export</li><li>Light and dark themes</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="showcase" class="showcase">
+    <div class="show-head">
+      <h2>One board can hold <span class="scribble violet">the whole project</span></h2>
+      <p>Architecture, schedule, numbers and tasks side by side. Every item has an id, so Claude can work on exactly the part you point at.</p>
+    </div>
+    <div class="big-board" id="big-board">
+      <div class="board-bar"><span class="file"><i></i>game-launch.board</span><span class="zoom">62%</span></div>
+      <svg viewBox="0 0 1120 600" class="big" role="img" aria-label="A large PlanOut board with an architecture diagram, two charts, a schedule, a kanban board and stat cards">
+        <defs>
+          <marker id="h2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8b929b"/></marker>
+          <marker id="h3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/></marker>
+          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#facc15" stop-opacity=".35"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></linearGradient>
+        </defs>
+
+        <!-- Architecture -->
+        <g class="zone z1">
+          <text class="zl" x="34" y="34">SYSTEM ARCHITECTURE</text>
+          <g class="arch">
+            <rect x="40" y="60" width="140" height="76" rx="10" class="s-orange"/><path d="M40 82 H180" class="s-orange-l"/>
+            <circle cx="52" cy="71" r="3" class="dot-o"/><circle cx="62" cy="71" r="3" class="dot-o"/><circle cx="72" cy="71" r="3" class="dot-o"/>
+            <text x="110" y="114" class="nt">Client app</text>
+            <polygon points="285,60 395,60 415,98 395,136 285,136 265,98" class="s-violet"/>
+            <text x="340" y="103" class="nt">Public API</text>
+            <rect x="265" y="196" width="150" height="66" rx="10" class="s-blue"/>
+            <text x="340" y="234" class="nt">Game service</text>
+            <path d="M48 208 V258 A62 12 0 0 0 172 258 V208" class="s-teal"/><ellipse cx="110" cy="208" rx="62" ry="12" class="s-teal"/>
+            <text x="110" y="246" class="nt">Player data</text>
+            <line x1="186" y1="98" x2="258" y2="98" class="ar draw"/><text x="222" y="90" class="al">HTTPS</text>
+            <line x1="340" y1="142" x2="340" y2="188" class="ar draw"/>
+            <line x1="258" y1="229" x2="180" y2="229" class="ar draw"/><text x="219" y="221" class="al">save</text>
+          </g>
+        </g>
+
+        <!-- Line chart -->
+        <g class="zone z2">
+          <rect x="500" y="20" width="330" height="250" rx="12" class="panel"/>
+          <text class="pt" x="520" y="50">Players per day</text>
+          <g class="lg"><rect x="690" y="40" width="10" height="3" fill="#facc15"/><text x="705" y="45">this month</text><rect x="690" y="54" width="10" height="3" fill="#a78bfa"/><text x="705" y="59">last month</text></g>
+          <path d="M520 110 H810 M520 150 H810 M520 190 H810 M520 230 H810" class="gl"/>
+          <path d="M530 220 L575 200 L620 206 L665 170 L710 150 L755 120 L800 92 L800 240 L530 240 Z" fill="url(#area)" class="fade"/>
+          <path d="M530 220 L575 200 L620 206 L665 170 L710 150 L755 120 L800 92" class="ln-y draw" pathLength="1"/>
+          <path d="M530 226 L575 218 L620 200 L665 204 L710 188 L755 176 L800 160" class="ln-v draw" pathLength="1"/>
+          <circle cx="800" cy="92" r="5" class="pt-dot"/>
+          <g class="ax"><text x="530" y="258">W1</text><text x="620" y="258">W2</text><text x="710" y="258">W3</text><text x="795" y="258">W4</text></g>
+        </g>
+
+        <!-- Donut -->
+        <g class="zone z3">
+          <rect x="850" y="20" width="250" height="250" rx="12" class="panel"/>
+          <text class="pt" x="870" y="50">Where time goes</text>
+          <g transform="rotate(-90 930 160)">
+            <circle cx="930" cy="160" r="56" class="dn" pathLength="100" style="--d: 44 56; stroke: #facc15"/>
+            <circle cx="930" cy="160" r="56" class="dn" pathLength="100" style="--d: 26 74; --o: -44; stroke: #a78bfa"/>
+            <circle cx="930" cy="160" r="56" class="dn" pathLength="100" style="--d: 18 82; --o: -70; stroke: #4dabf7"/>
+            <circle cx="930" cy="160" r="56" class="dn" pathLength="100" style="--d: 12 88; --o: -88; stroke: #ff8787"/>
+          </g>
+          <text x="930" y="166" class="nt big-n">72h</text>
+          <g class="lg"><circle cx="1010" cy="120" r="4" fill="#facc15"/><text x="1020" y="124">Building</text><circle cx="1010" cy="146" r="4" fill="#a78bfa"/><text x="1020" y="150">Testing</text><circle cx="1010" cy="172" r="4" fill="#4dabf7"/><text x="1020" y="176">Art</text><circle cx="1010" cy="198" r="4" fill="#ff8787"/><text x="1020" y="202">Bugs</text></g>
+        </g>
+
+        <!-- Kanban -->
+        <g class="zone z4">
+          <text class="zl" x="34" y="314">SPRINT 3</text>
+          <g class="col"><rect x="40" y="326" width="132" height="244" rx="10" class="colbg"/><text x="54" y="350" class="ct">To do · 3</text></g>
+          <g class="col"><rect x="186" y="326" width="132" height="244" rx="10" class="colbg"/><text x="200" y="350" class="ct">Doing · 2</text></g>
+          <g class="col"><rect x="332" y="326" width="132" height="244" rx="10" class="colbg"/><text x="346" y="350" class="ct">Done · 2</text></g>
+          <g class="cards">
+            <g><rect x="50" y="364" width="112" height="50" rx="7" class="card" style="--p: #e03131"/><text x="60" y="386" class="cx">Boss fight</text><text x="60" y="403" class="cs">High · Fri</text></g>
+            <g><rect x="50" y="422" width="112" height="50" rx="7" class="card" style="--p: #f08c00"/><text x="60" y="444" class="cx">Shop UI</text><text x="60" y="461" class="cs">Medium</text></g>
+            <g><rect x="50" y="480" width="112" height="50" rx="7" class="card" style="--p: #868e96"/><text x="60" y="502" class="cx">Trailer</text><text x="60" y="519" class="cs">Low</text></g>
+            <g><rect x="196" y="364" width="112" height="50" rx="7" class="card" style="--p: #e03131"/><text x="206" y="386" class="cx">Save system</text><text x="206" y="403" class="cs">High · today</text></g>
+            <g><rect x="196" y="422" width="112" height="50" rx="7" class="card" style="--p: #f08c00"/><text x="206" y="444" class="cx">Ore rocks</text><text x="206" y="461" class="cs">Medium</text></g>
+            <g><rect x="342" y="364" width="112" height="50" rx="7" class="card done" style="--p: #2f9e44"/><text x="352" y="386" class="cx">Mining</text><text x="352" y="403" class="cs">Done</text></g>
+            <g><rect x="342" y="422" width="112" height="50" rx="7" class="card done" style="--p: #2f9e44"/><text x="352" y="444" class="cx">Inventory</text><text x="352" y="461" class="cs">Done</text></g>
+          </g>
+          <path d="M196 380 H182 V290 C 182 262, 182 255, 180 255" class="link draw" pathLength="1"/>
+          <text x="230" y="302" class="al vl">writes to</text>
+        </g>
+
+        <!-- Gantt -->
+        <g class="zone z5">
+          <rect x="500" y="290" width="600" height="190" rx="12" class="panel"/>
+          <text class="pt" x="520" y="320">Schedule</text>
+          <g class="ax"><text x="650" y="320">W1</text><text x="725" y="320">W2</text><text x="800" y="320">W3</text><text x="875" y="320">W4</text><text x="950" y="320">W5</text><text x="1025" y="320">W6</text></g>
+          <path d="M640 330 V466 M715 330 V466 M790 330 V466 M865 330 V466 M940 330 V466 M1015 330 V466" class="gl"/>
+          <g class="gn"><text x="520" y="352">Design</text><text x="520" y="384">Prototype</text><text x="520" y="416">Playtest</text><text x="520" y="448">Launch</text></g>
+          <g class="bars">
+            <rect x="642" y="340" width="146" height="18" rx="5" fill="#4dabf7"/>
+            <rect x="717" y="372" width="221" height="18" rx="5" fill="#facc15"/>
+            <rect x="867" y="404" width="146" height="18" rx="5" fill="#a78bfa"/>
+            <rect x="1017" y="436" width="66" height="18" rx="5" fill="#51cf66"/>
+          </g>
+          <path d="M788 349 H800 V368 H712" class="dep draw" pathLength="1"/>
+          <path d="M938 381 H950 V400 H862" class="dep draw" pathLength="1"/>
+          <path d="M1013 413 H1025 V432 H1012" class="dep draw" pathLength="1"/>
+          <rect x="711" y="366" width="233" height="30" rx="8" class="selbox"/>
+          <g class="chip"><rect x="688" y="438" width="244" height="26" rx="13"/><text x="810" y="455">Prompt: move Launch a week later</text></g>
+        </g>
+
+        <!-- Stats -->
+        <g class="zone z6">
+          <rect x="500" y="496" width="190" height="80" rx="12" class="panel"/><text x="518" y="520" class="cs">Players per day</text><text x="518" y="552" class="sv" id="count">12,400</text><text x="640" y="552" class="up">+8%</text>
+          <rect x="705" y="496" width="190" height="80" rx="12" class="panel"/><text x="723" y="520" class="cs">Day-7 retention</text><text x="723" y="552" class="sv">41%</text><text x="800" y="552" class="up">+3%</text>
+          <rect x="910" y="496" width="190" height="80" rx="12" class="panel"/><text x="928" y="520" class="cs">Avg. session</text><text x="928" y="552" class="sv">18 min</text><text x="1040" y="552" class="up v">+2</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="ai" class="ai">
+    <div class="ai-copy">
+      <h2>The AI part is free, <span class="scribble accent">on purpose</span></h2>
+      <p>PlanOut has no AI subscription inside it. It writes a precise prompt and you paste it into the Claude you already use. Claude Code edits the board file, and PlanOut redraws the moment it changes.</p>
+      <ol class="steps">
+        <li><b>Select</b> the cards, boxes or arrows you mean.</li>
+        <li><b>Prompt</b>: pick an action like Find gaps, Connect, Arrange or To flowchart, or type your own.</li>
+        <li><b>Paste</b> into Claude. New items show up in PlanOut's style, already connected, and Ctrl+Z undoes them.</li>
+      </ol>
+    </div>
+    <pre class="code" aria-label="Example of a prompt PlanOut copies"><span class="c">// what PlanOut copies for you</span>
+[Board: roadmap] file: boards/roadmap.board.json
+Selected:
+- #test (Decision) at 240, 168: <span class="s">"Playtest fun?"</span>
+Connected:
+- #proto <span class="s">"Prototype"</span> → #test
+- #test → #ship <span class="s">"Ship it"</span> (arrow: <span class="s">"yes"</span>)
+Request: <span class="s">Find what's missing here…</span>
+
+<span class="c">// what Claude writes back into the file</span>
+<span class="k">"changes"</span>: { <span class="k">"add"</span>: [
+  { "id": "fix", "type": "rectangle",
+    "label": { "text": <span class="s">"Fix what wasn't fun"</span> } },
+  { "type": "arrow",
+    "start": { "id": "test" }, "end": { "id": "fix" } }
+] }</pre>
+  </section>
+
+  <section id="download" class="download">
+    <h2>Download</h2>
+    <p class="sub">Version <span data-version>0.1.0</span>. Free, no account, works offline.</p>
+    <div class="dl-grid">
+      <article class="dl" data-os="windows">
+        <h3>Windows</h3>
+        <p class="os-meta">Windows 10 and 11, 64-bit</p>
+        <a class="btn primary" data-asset="exe" href="https://github.com/Kevin-Git011/planout/releases/download/v0.1.0/PlanOut_0.1.0_x64-setup.exe">Download .exe <small>17 MB</small></a>
+        <p class="note">If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>.</p>
+      </article>
+      <article class="dl" data-os="mac">
+        <h3>macOS</h3>
+        <p class="os-meta">Apple Silicon and Intel</p>
+        <a class="btn primary" data-asset="dmg" href="https://github.com/Kevin-Git011/planout/releases/download/v0.1.0/PlanOut_0.1.0_universal.dmg">Download .dmg <small>35 MB</small></a>
+        <p class="note">Drag PlanOut to Applications. The first time, right-click it and choose <b>Open</b>.</p>
+      </article>
+      <article class="dl" data-os="linux">
+        <h3>Linux</h3>
+        <p class="os-meta">Ubuntu 22.04+, LliureX 23+, Debian</p>
+        <a class="btn primary" data-asset="appimage" href="https://github.com/Kevin-Git011/planout/releases/download/v0.1.0/PlanOut_0.1.0_amd64.AppImage">Download AppImage <small>96 MB</small></a>
+        <a class="btn ghost" data-asset="deb" href="https://github.com/Kevin-Git011/planout/releases/download/v0.1.0/PlanOut_0.1.0_amd64.deb">.deb package <small>18 MB</small></a>
+        <p class="note">AppImage needs no admin: allow it to run as a program in Properties. The .deb installs with <code>sudo apt install ./PlanOut*.deb</code>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="brand small"><img src="logo.svg" alt="" width="20" height="20">PlanOut <span data-version>0.1.0</span></span>
+  <span>Built on <a href="https://github.com/excalidraw/excalidraw">Excalidraw</a> (MIT) and <a href="https://tauri.app">Tauri</a>.</span>
+  <span class="foot-links">© 2026 Kevin (KEVDEV) · <a href="legal.html">Legal</a> · <a href="https://github.com/Kevin-Git011/planout/releases">All releases</a></span>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

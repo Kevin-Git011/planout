@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="#0f1215"/>
+  <!-- faceted bulb: one hue (yellow), shades fan out from the centre -->
+  <polygon points="512,450 512,170 690,250" fill="#fef08a"/>
+  <polygon points="512,450 690,250 760,430" fill="#facc15"/>
+  <polygon points="512,450 760,430 690,600" fill="#eab308"/>
+  <polygon points="512,450 690,600 610,680" fill="#ca8a04"/>
+  <polygon points="512,450 610,680 414,680" fill="#a16207"/>
+  <polygon points="512,450 414,680 334,600" fill="#eab308"/>
+  <polygon points="512,450 334,600 264,430" fill="#facc15"/>
+  <polygon points="512,450 264,430 334,250" fill="#fde047"/>
+  <polygon points="512,450 334,250 512,170" fill="#fef9c3"/>
+  <!-- glint -->
+  <polygon points="334,250 420,215 360,330" fill="#ffffff" opacity="0.9"/>
+  <!-- base -->
+  <rect x="414" y="712" width="196" height="44" rx="14" fill="#ca8a04"/>
+  <rect x="424" y="770" width="176" height="44" rx="14" fill="#a16207"/>
+  <rect x="462" y="828" width="100" height="34" rx="14" fill="#854d0e"/>
+</svg>
